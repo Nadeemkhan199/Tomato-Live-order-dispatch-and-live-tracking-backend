@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tomato Live — Ops Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🍅</span> <b>Tomato Live</b>
+      <span class="sub">dispatch &amp; live tracking</span></div>
+    <div class="status">
+      <span id="health" class="pill">checking…</span>
+      <a class="pill link" href="/docs" target="_blank" rel="noreferrer">API docs</a>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="group">
+      <label>Riders <input id="nRiders" type="number" value="12" min="1" max="200" /></label>
+      <label>Restaurants <input id="nRestaurants" type="number" value="3" min="1" max="50" /></label>
+      <label>Customers <input id="nCustomers" type="number" value="25" min="1" max="500" /></label>
+      <button id="provision" class="primary">Provision fleet</button>
+    </div>
+    <div class="group">
+      <button id="newOrder" disabled>＋ New order</button>
+      <button id="auto" disabled>▶ Auto demo</button>
+      <button id="motion" disabled>▶ Riders live</button>
+    </div>
+    <div class="group grow">
+      <span id="fleetInfo" class="muted">No actors provisioned yet.</span>
+    </div>
+  </section>
+
+  <main class="grid">
+    <aside class="panel orders">
+      <div class="panel-head"><h2>Orders</h2><span id="orderCount" class="muted">0</span></div>
+      <div id="orderList" class="order-list"><p class="muted empty">Place an order to begin.</p></div>
+    </aside>
+
+    <section class="panel map-wrap">
+      <div class="panel-head">
+        <h2>Live map</h2>
+        <div class="map-tools">
+          <span class="legend"><i class="dot rider"></i>riders <b id="lgRiders">0</b></span>
+          <span class="legend"><i class="dot rest"></i>hubs <b id="lgRests">0</b></span>
+          <span class="legend"><i class="dot drop"></i>deliveries <b id="lgDrops">0</b></span>
+          <button id="fitMap" class="mini" type="button">⤢ Fit</button>
+        </div>
+      </div>
+      <div id="map" class="map"></div>
+      <div id="mapNote" class="map-note"></div>
+    </section>
+
+    <section class="panel track">
+      <div class="panel-head"><h2>Live tracking</h2><span id="trackSub" class="muted">select an order</span></div>
+      <div id="trackBody" class="track-body">
+        <p class="muted empty">Click an order to subscribe to its SSE stream.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
